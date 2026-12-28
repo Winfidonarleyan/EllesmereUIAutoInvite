@@ -104,12 +104,4 @@ MIT License — см. файл [LICENSE](LICENSE)
 
 ---
 
-## 👤 Автор
-
-**Winfidonarleyan** ([@Winfidonarleyan](https://github.com/Winfidonarleyan))
-
-Почта: dowlandtop@yandex.com
-
----
-
 *Этот аддон создан для улучшения игрового опыта в сообществе русскоязычных игроков WoW.*
