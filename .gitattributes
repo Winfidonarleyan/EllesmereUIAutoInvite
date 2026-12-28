@@ -1,0 +1,9 @@
+# Нормализация переводов строк: в репозитории всегда LF,
+# при checkout на Windows Git не подменяет их на CRLF.
+* text=auto eol=lf
+
+# Бинарные форматы (архивы, картинки) — без обработки
+*.png binary
+*.jpg binary
+*.zip binary
+*.toc text eol=lf
