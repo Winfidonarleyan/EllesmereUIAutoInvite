@@ -2,6 +2,15 @@
 
 ---
 
+## От 2026-12-28: лицензия MIT
+`license.txt` модуля заменён с кастомного «all rights reserved» на **MIT License**
+по просьбе пользователя. Права копирайта: `Copyright (c) 2026 EllesmereUI Auto Invite contributors`.
+Лицензии ядра EllesmereUI (`EllesmereUI/license.txt`, `Addons_Midnight/...` — read-only reference)
+не тронуты: там действует оригинальная кастомная лицензия авторов ядра
+(https://github.com/EllesmereGaming/EllesmereUI/blob/main/license.txt).
+
+---
+
 ## Ревизия от 2026-12-28 (№2): сверка API по официальному исходнику WoW UI 12.0.0
 
 В проект добавлена папка **wow-ui-source-12.0.0** — официальный исходник интерфейса Blizzard
