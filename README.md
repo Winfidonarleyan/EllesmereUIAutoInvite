@@ -3,7 +3,6 @@
 Автоматически приглашает в группу игроков, напечатавших заданное ключевое слово в чате.
 
 [![WoW Version](https://img.shields.io/badge/WoW-12.0-brightgreen)](https://www.wowhead.com/news/warlords-of-draenor-patch-1200-notes-346587)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
 
@@ -87,12 +86,6 @@ EllesmereUIAutoInvite/
 
 ### Тестирование
 Синтаксис всех файлов проверяется автоматически.API сверены с официальным исходником Blizzard UI 12.0.0 (`wow-ui-source-12.0.0`).
-
----
-
-## 📝 Лицензия
-
-MIT License — см. файл [LICENSE](LICENSE)
 
 ---
 
