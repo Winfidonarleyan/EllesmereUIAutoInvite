@@ -1,0 +1,12 @@
+## Interface: 120000, 120001, 120005, 120007, 120100
+## Title: EllesmereUI Auto Invite
+## Notes: Automatically invites players who typed your keywords in chat. Settings: EllesmereUI -> Auto Invite.
+## Author: Ellesmere
+## Version: 1.0
+## SavedVariables: EllesmereUIAutoInviteDB
+## IconTexture: Interface\AddOns\EllesmereUI\media\eg-logo.tga
+## Dependencies: EllesmereUI
+
+EllesmereUIAutoInvite.lua
+Locale_ruRU.lua
+EUI_AutoInvite_Options.lua
