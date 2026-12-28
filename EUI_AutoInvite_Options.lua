@@ -21,6 +21,20 @@ local L = setmetatable({}, { __index = function(_, k)
     return LOCALE_SRC[k] or ("MISSING:" .. tostring(k))
 end })
 
+-- ---  ---
+--  Перевод заголовка модуля («Auto Invite» в сайдбаре/шапке) делает каталог
+--  ядра — он рендерит title через EllesmereUI.L(). Ключа в оригинальном
+--  Locales/ruRU.lua нет, а игрок копирует только эту папку модуля.
+--  Дописываем ключ в таблицу каталога ruRU по ссылке (через публичный
+--  RegisterLocale), не редактируя файлы ядра. Мутируется та же таблица, на
+--  которую ссылается activeCatalog, поэтому работает и после активации.
+if GetLocale() == "ruRU" and EllesmereUI and EllesmereUI.RegisterLocale then
+    local catalog = EllesmereUI.RegisterLocale("ruRU")
+    if type(catalog) == "table" then
+        catalog["Auto Invite"] = "Автоприглашение"
+    end
+end
+
 EllesmereUI._deferredInits[#EllesmereUI._deferredInits + 1] = function()
 
 do
@@ -124,6 +138,34 @@ do
             y = y - LayDualRows(y, entries)
         end
 -- ---  ---
+        --  Автоприём входящих приглашений в группу (та же сетка 2×N и те же
+        --  категории игроков, что и у «подтверждения перед приглашением»).
+-- ---  ---
+        _, h = W:SectionHeader(parent, L.sec_autoaccept, y)
+        y = y - h
+        local AUTOACCEPT_ROWS = {
+            { "autoAcceptFriends", L.aa_friends_label, L.aa_friends_tip },
+            { "autoAcceptGuild",   L.aa_guild_label,   L.aa_guild_tip   },
+            { "autoAcceptOthers",  L.aa_others_label,  L.aa_others_tip  },
+        }
+        do
+            local entries = {}
+            for _, c in ipairs(AUTOACCEPT_ROWS) do
+                local key, label, tip = c[1], c[2], c[3]
+                table.insert(entries, {
+                    label = label,
+                    tip   = tip,
+                    get   = function() return db[key] == true end,
+                    set   = function(v) db[key] = v and true or false end,
+                })
+            end
+            y = y - LayDualRows(y, entries)
+        end
+        _, h = W:Toggle(parent, L.aa_skip_queue, y,
+            function() return db.skipLfgQueue and true or false end,
+            function(v) db.skipLfgQueue = v end)
+        y = y - h
+-- ---  ---
         _, h = W:SectionHeader(parent, L.sec_antispam, y)
         y = y - h
         _, h = W:Toggle(parent, L.anti_toggle, y,
@@ -158,15 +200,25 @@ do
             end
             y = y - LayDualRows(y, entries)
         end
+-- ---  ---
+        --  Дебаг-режим: каждый пропуск/срабатывание модуля пишется в чат.
+-- ---  ---
+        _, h = W:SectionHeader(parent, L.sec_debug, y)
+        y = y - h
+        _, h = W:Toggle(parent, L.debug_toggle, y,
+            function() return db.debugMode and true or false end,
+            function(v) db.debugMode = v end,
+            L.debug_tip)
+        y = y - h
 
         return math.abs(y)
     end
 -- ---  ---
     EllesmereUI:RegisterModule("EllesmereUIAutoInvite", {
         --  English identity: sidebar/header lookups and the roster match use it;
-        --  for ruRU clients the locale catalog translates the rendered text
-        --  (see Locales/ruRU.lua -> L["Auto Invite"]).
-        title       = "Auto Invite", -- англ. identity-ключ; переводит каталог ядра (L["Auto Invite"])
+        --  для ruRU заголовок переводится дописанным ключом в каталоге ядра
+        --  (см. рантайм-дописку L["Auto Invite"] = "Автоприглашение" выше).
+        title       = "Auto Invite", -- англ. identity-ключ; каталог ядра (дописан выше)
         description = L.description,
         pages       = { PAGE_AUTOINVITE },
         buildPage   = BuildPage,
